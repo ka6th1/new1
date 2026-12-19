@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>SiteSentry — Website Testing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">S</span><span>sitesentry</span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="/"><span>◫</span> Overview</a>
+      <div class="side-label lower">TOOLS</div>
+      <a class="nav-item" href="#results"><span>⌁</span> Link checker</a>
+      <a class="nav-item" href="#security"><span>◇</span> Security headers</a>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><strong>Scanner online</strong><small>API connection ready</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">S</span> sitesentry</div>
+        <div class="topbar-right"><span class="live-pill"><i></i> SYSTEM OPERATIONAL</span><div class="avatar">SS</div></div>
+      </header>
+
+      <section class="hero">
+        <div class="eyebrow"><span></span> WEBSITE QUALITY CONTROL</div>
+        <h1>Know your website<br><em>inside out.</em></h1>
+        <p class="hero-copy">Run a quick health check, uncover broken links, and inspect essential SEO and security signals — all in one place.</p>
+        <form id="scan-form" class="scan-form">
+          <div class="url-field"><span>↗</span><input id="url-input" type="url" placeholder="https://yourwebsite.com" required value="https://example.com"></div>
+          <label class="limit-field"><span>LINKS</span><select id="max-links"><option value="15">15</option><option value="30" selected>30</option><option value="60">60</option><option value="100">100</option></select></label>
+          <button id="scan-button" type="submit"><span class="button-text">Run website scan</span><span class="button-arrow">↗</span></button>
+        </form>
+        <div class="hint"> <span>⌘</span> Enter a public website URL to begin. Scans may take a few seconds.</div>
+      </section>
+
+      <section id="results" class="results-section">
+        <div class="section-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>Scan overview</h2></div><button id="export-button" class="secondary-button" disabled>↓ Export JSON</button></div>
+        <div id="empty-state" class="empty-state"><div class="empty-icon">⌁</div><h3>Your next scan starts here</h3><p>Enter a website URL above and run your first quality check.</p></div>
+        <div id="loading-state" class="loading-state hidden"><div class="loader"></div><div><strong>Scanning your website…</strong><p>Checking page health and internal links. This can take a moment.</p></div></div>
+        <div id="dashboard" class="hidden">
+          <div class="site-banner"><div class="site-icon">◎</div><div class="site-info"><strong id="site-name">Website</strong><span id="site-url"></span></div><span id="scan-status" class="result-pill">SCAN COMPLETE</span></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-label">HTTP STATUS <span>↗</span></div><div class="metric-value" id="metric-status">—</div><div class="metric-foot">Main page response</div></article>
+            <article class="metric-card"><div class="metric-label">RESPONSE TIME <span>◷</span></div><div class="metric-value" id="metric-time">—</div><div class="metric-foot">Time to receive page</div></article>
+            <article class="metric-card"><div class="metric-label">LINKS CHECKED <span>⌁</span></div><div class="metric-value" id="metric-links">—</div><div class="metric-foot">Internal links inspected</div></article>
+            <article class="metric-card"><div class="metric-label">BROKEN LINKS <span>⚠</span></div><div class="metric-value" id="metric-broken">—</div><div class="metric-foot">Links needing attention</div></article>
+          </div>
+          <div class="content-grid">
+            <section class="panel"><div class="panel-heading"><div><div class="eyebrow">QUALITY SIGNALS</div><h3>Test results</h3></div><span class="subtle-tag">AUTOMATED</span></div><div id="checks-list" class="checks-list"></div></section>
+            <section class="panel" id="security"><div class="panel-heading"><div><div class="eyebrow">HTTP CONFIGURATION</div><h3>Security headers</h3></div><span id="security-score" class="score-tag">—</span></div><div id="headers-list" class="headers-list"></div></section>
+          </div>
+          <section class="panel link-panel"><div class="panel-heading"><div><div class="eyebrow">LINK INTEGRITY</div><h3>Internal links</h3></div><span id="link-count" class="subtle-tag">0 CHECKED</span></div><div class="table-wrap"><table><thead><tr><th>URL</th><th>STATUS</th><th>RESULT</th></tr></thead><tbody id="links-table"></tbody></table></div></section>
+          <div class="disclaimer" id="scan-note"></div>
+        </div>
+      </section>
+      <footer>Built for a healthier web. <span>SiteSentry <b>·</b> Open source</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
